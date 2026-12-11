@@ -27,14 +27,14 @@
     tr.editing { background: #fffbeb; }
     .type-tag { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; background: #ede9fe; color: #6d28d9; vertical-align: middle; }
     details summary { font-size: 1.1rem; font-weight: 600; cursor: pointer; padding: 0.5rem 0; margin-bottom: 0.5rem; color: #334155; }
- 
+
     /* Drag and drop styling */
     tr.draggable-row { cursor: grab; user-select: none; }
     tr.draggable-row:active { cursor: grabbing; }
     tr.dragging { opacity: 0.4; background: #e0f2fe; }
     tr.drag-over { border-top: 3px solid #2563eb; }
     .drag-handle { color: #94a3b8; font-size: 1.2rem; cursor: grab; padding-right: 0.5rem; }
- 
+
     /* Channel tabs */
     .channel-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
     .channel-tab {
@@ -43,14 +43,14 @@
     }
     .channel-tab:hover { background: #f1f5f9; }
     .channel-tab.active-tab { background: #2563eb; color: white; border-color: #2563eb; }
- 
+
     /* Day-of-week scheduling */
     .days-pick { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; font-size: 0.85rem; color: #334155; }
     .days-pick label { display: inline-flex; align-items: center; gap: 0.2rem; cursor: pointer; }
     .days-pick input { padding: 0; }
     .sched-tag { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; background: #dbeafe; color: #1d4ed8; vertical-align: middle; }
     .sched-tag.off-today { background: #e2e8f0; color: #64748b; }
- 
+
     /* School logo */
     .brand-logo { height: 48px; width: auto; display: block; }
     .brand-header { display: flex; align-items: center; gap: 1rem; }
@@ -58,7 +58,7 @@
   </style>
 </head>
 <body>
- 
+
   <!-- AUTH SECTION -->
   <div id="authCard" class="card">
     <div style="margin-bottom: 1rem;"><img src="data:image/png;base64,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" alt="Des Moines Prep" class="brand-logo"></div>
@@ -71,7 +71,7 @@
     </div>
     <p id="authError" style="color: #ef4444; margin-top: 0.5rem; font-size: 0.85rem;"></p>
   </div>
- 
+
   <!-- DASHBOARD SECTION (Protected) -->
   <div id="dashSection" class="hidden">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
@@ -81,7 +81,7 @@
       </div>
       <button id="logoutBtn" class="secondary-btn">Log Out</button>
     </div>
- 
+
     <!-- To add a channel: add a tab here, an <option> in #slideChannel, and a label in CHANNEL_LABELS. -->
     <div class="channel-tabs" id="channelTabs">
       <button class="channel-tab active-tab" data-channel="hallway">Hallway TVs</button>
@@ -90,7 +90,7 @@
       <button class="channel-tab" data-channel="activities">Activities</button>
       <button class="channel-tab" data-channel="split">Split Screens</button>
     </div>
- 
+
     <!-- Announcements: only shown on the Split Screens tab. One shared list for every split TV. -->
     <div class="card hidden" id="annCard">
       <h3>Announcements (right side of split screens)</h3>
@@ -115,7 +115,7 @@
       </table>
       <button id="annClearBtn" class="secondary-btn">Clear expired</button>
     </div>
- 
+
     <!-- Upload Card -->
     <div class="card">
       <h3>Upload New Slide</h3>
@@ -150,7 +150,7 @@
         or leave it blank to use the file names. Videos: MP4, muted, under ~30 seconds — they play all the way through, so "Secs" is ignored.
       </p>
     </div>
- 
+
     <!-- Active Slides Table -->
     <div style="display: flex; justify-content: space-between; align-items: baseline;">
       <h3 id="activeTableHeading">Currently on Hallway TVs (Active Rotation)</h3>
@@ -169,7 +169,7 @@
       </thead>
       <tbody id="activeSlideTableBody"></tbody>
     </table>
- 
+
     <!-- Collapsible Saved Slides Library -->
     <details class="card" style="padding: 1rem 1.5rem;">
       <summary>Saved Slide Library (Archived / Recurring)</summary>
@@ -191,7 +191,7 @@
         <tbody id="libraryTableBody"></tbody>
       </table>
     </details>
- 
+
     <!-- Live Screen Monitoring Table -->
     <h3 style="margin-top: 2rem;">Screen Health & Status</h3>
     <p style="font-size: 0.85rem; color: #64748b; margin: 0.25rem 0 0.75rem 0;">Shows every screen reporting in, across all channels.</p>
@@ -207,7 +207,7 @@
       <tbody id="screenTableBody"></tbody>
     </table>
   </div>
- 
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
@@ -216,7 +216,7 @@
       from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject }
       from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
- 
+
     const firebaseConfig = {
       apiKey: "AIzaSyAjkJ_PuIuFadQglmJO80_bKePxyPTJMyI",
       authDomain: "prep-signage-c24e9.firebaseapp.com",
@@ -226,12 +226,12 @@
       appId: "1:160932589745:web:1f62381bb0f4b5b2aab290",
       measurementId: "G-B0DXNPN0KV"
     };
- 
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const storage = getStorage(app);
- 
+
     const CHANNEL_LABELS = {
       hallway: 'Hallway TVs',
       lunch: 'Lunch TV',
@@ -243,20 +243,20 @@
     const sizeFor = (ch) => ch === 'split' ? '1360 × 1080' : '1920 × 1080';
     let announcementsCache = [];
     const MAX_VIDEO_MB = 40; // bigger files load slowly on TVs and burn Storage download quota
- 
+
     let currentChannel = 'hallway';
     let allSlidesCache = [];
     let activeSlidesCache = [];
     let draggedRow = null;
- 
+
     // ---------- Edit title / duration after upload ----------
     let editingId = null;   // slide currently being edited (one at a time)
     let editDraft = null;   // keeps typed values if the table refreshes mid-edit
- 
+
     function escapeAttr(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     }
- 
+
     // ---------- Day-of-week scheduling ----------
     // slide.days = [1..5] (Mon..Fri). Missing or empty = shows every day.
     const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -290,7 +290,7 @@
           `<label><input type="checkbox" value="${n}"${days.includes(n) ? ' checked' : ''}> ${DAY_NAMES[n]}</label>`
         ).join('') + '</div>';
     }
- 
+
     // Title + duration cells: plain text normally, inputs while editing
     function titleCell(slide) {
       if (slide.id !== editingId) return titleHtml(slide);
@@ -309,7 +309,7 @@
       if (slide.id !== editingId) return `<button class="edit-btn" data-edit="${slide.id}">Edit</button> ${normalButtons}`;
       return `<button class="success-btn" data-save="${slide.id}">Save</button> <button class="secondary-btn" data-cancel="1">Cancel</button>`;
     }
- 
+
     async function saveEdit(id) {
       const row = document.querySelector(`tr[data-edit-row="${id}"]`);
       if (!row) return;
@@ -330,12 +330,12 @@
         alert("Couldn't save: " + err.message);
       }
     }
- 
+
     function cancelEdit() {
       editingId = null; editDraft = null;
       renderSlideTables();
     }
- 
+
     // Preview cell: a still frame for videos, the image otherwise
     function thumbHtml(slide) {
       if (slide.type === 'video') {
@@ -349,7 +349,7 @@
     function durationHtml(slide) {
       return slide.type === 'video' ? `${slide.duration || '?'}s (full video)` : `${slide.duration}s`;
     }
- 
+
     // Reads a video file's length locally before upload (for display only)
     function getVideoLength(file) {
       return new Promise((resolve) => {
@@ -360,7 +360,7 @@
         v.src = URL.createObjectURL(file);
       });
     }
- 
+
     // Auth Handling
     document.getElementById('loginBtn').addEventListener('click', async () => {
       const email = document.getElementById('loginEmail').value;
@@ -372,9 +372,9 @@
         document.getElementById('authError').innerText = err.message;
       }
     });
- 
+
     document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
- 
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('authCard').classList.add('hidden');
@@ -387,14 +387,14 @@
         document.getElementById('dashSection').classList.add('hidden');
       }
     });
- 
+
     // Channel Tabs
     document.getElementById('channelTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.channel-tab');
       if (!btn) return;
       currentChannel = btn.dataset.channel;
       editingId = null; editDraft = null; // switching tabs cancels an unsaved edit
- 
+
       document.querySelectorAll('.channel-tab').forEach(t => t.classList.remove('active-tab'));
       btn.classList.add('active-tab');
       document.getElementById('activeTableHeading').innerText =
@@ -402,10 +402,10 @@
       document.getElementById('slideChannel').value = currentChannel;
       document.getElementById('annCard').classList.toggle('hidden', currentChannel !== 'split');
       updateSizeHint();
- 
+
       renderSlideTables();
     });
- 
+
     // Size reminder follows the upload dropdown (which can differ from the selected tab)
     function updateSizeHint() {
       const ch = document.getElementById('slideChannel').value;
@@ -413,7 +413,7 @@
         `Design slides for ${CHANNEL_LABELS[ch]} at ${sizeFor(ch)}.`;
     }
     document.getElementById('slideChannel').addEventListener('change', updateSizeHint);
- 
+
     // ---------- Announcements ----------
     function todayStr(offsetDays = 0) {
       const d = new Date();
@@ -425,12 +425,12 @@
       const [y, m, d] = ymd.split('-').map(Number);
       return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     }
- 
+
     const annText = document.getElementById('annText');
     const annEnd = document.getElementById('annEnd');
     annEnd.value = todayStr(7); // default: one week
     annText.addEventListener('input', () => { document.getElementById('annCount').innerText = annText.value.length; });
- 
+
     function listenToAnnouncements() {
       onSnapshot(collection(db, "announcements"), (snap) => {
         const list = [];
@@ -440,22 +440,22 @@
         renderAnnouncements();
       });
     }
- 
+
     function renderAnnouncements() {
       const tbody = document.getElementById('annTableBody');
       tbody.innerHTML = '';
       const today = todayStr();
- 
+
       if (announcementsCache.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">No announcements yet.</td></tr>';
         return;
       }
- 
+
       announcementsCache.forEach(a => {
         const live = !a.endDate || a.endDate >= today;
         const tr = document.createElement('tr');
         if (!live) tr.style.opacity = '0.5';
- 
+
         const tdText = document.createElement('td');
         tdText.textContent = a.text; // textContent so typed text can't break the page
         const tdEnd = document.createElement('td');
@@ -468,12 +468,12 @@
         del.innerText = 'Delete';
         del.onclick = () => deleteDoc(doc(db, "announcements", a.id));
         tdDel.appendChild(del);
- 
+
         tr.append(tdText, tdEnd, tdStatus, tdDel);
         tbody.appendChild(tr);
       });
     }
- 
+
     document.getElementById('annAddBtn').addEventListener('click', async () => {
       const text = annText.value.trim();
       if (!text) return alert("Type an announcement first.");
@@ -491,7 +491,7 @@
         alert("Couldn't add it: " + err.message + "\n\n(If this says permission denied, add the announcements rule in Firestore.)");
       }
     });
- 
+
     document.getElementById('annClearBtn').addEventListener('click', async () => {
       const today = todayStr();
       const expired = announcementsCache.filter(a => a.endDate && a.endDate < today);
@@ -501,7 +501,7 @@
       expired.forEach(a => batch.delete(doc(db, "announcements", a.id)));
       await batch.commit();
     });
- 
+
     function listenToSlides() {
       onSnapshot(collection(db, "slides"), (snapshot) => {
         const all = [];
@@ -510,7 +510,7 @@
         renderSlideTables();
       });
     }
- 
+
     function renderSlideTables() {
       // If a slide is mid-edit, hold onto what's been typed so a refresh doesn't wipe it
       if (editingId) {
@@ -523,19 +523,19 @@
       const libraryTbody = document.getElementById('libraryTableBody');
       activeTbody.innerHTML = '';
       libraryTbody.innerHTML = '';
- 
+
       const channelSlides = allSlidesCache.filter(item => (item.channel || 'hallway') === currentChannel);
- 
+
       const activeList = [];
       const libraryList = [];
       channelSlides.forEach((item) => {
         if (item.active !== false) activeList.push(item);
         else libraryList.push(item);
       });
- 
+
       activeList.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       activeSlidesCache = activeList;
- 
+
       activeList.forEach((slide, index) => {
         const tr = document.createElement('tr');
         const isEditing = slide.id === editingId;
@@ -544,7 +544,7 @@
         tr.dataset.id = slide.id;
         tr.dataset.index = index;
         tr.dataset.editRow = slide.id;
- 
+
         tr.innerHTML = `
           <td><span class="drag-handle">☰</span></td>
           <td>${thumbHtml(slide)}</td>
@@ -557,51 +557,51 @@
             <button class="danger-btn" data-delete="${slide.id}" data-path="${slide.storagePath}">Delete</button>
           </td>
         `;
- 
+
         tr.addEventListener('dragstart', (e) => {
           draggedRow = tr;
           tr.classList.add('dragging');
           e.dataTransfer.effectAllowed = 'move';
         });
- 
+
         tr.addEventListener('dragover', (e) => {
           e.preventDefault();
           e.dataTransfer.dropEffect = 'move';
           tr.classList.add('drag-over');
         });
- 
+
         tr.addEventListener('dragleave', () => {
           tr.classList.remove('drag-over');
         });
- 
+
         tr.addEventListener('drop', async (e) => {
           e.preventDefault();
           tr.classList.remove('drag-over');
           if (draggedRow === tr) return;
- 
+
           const fromIndex = parseInt(draggedRow.dataset.index);
           const toIndex = parseInt(tr.dataset.index);
- 
+
           const reordered = [...activeSlidesCache];
           const [movedItem] = reordered.splice(fromIndex, 1);
           reordered.splice(toIndex, 0, movedItem);
- 
+
           const batch = writeBatch(db);
           reordered.forEach((item, idx) => {
             batch.update(doc(db, "slides", item.id), { order: idx });
           });
           await batch.commit();
         });
- 
+
         tr.addEventListener('dragend', () => {
           tr.classList.remove('dragging');
           document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
           draggedRow = null;
         });
- 
+
         activeTbody.appendChild(tr);
       });
- 
+
       libraryList.forEach((slide) => {
         const tr = document.createElement('tr');
         if (slide.id === editingId) tr.className = 'editing';
@@ -619,7 +619,7 @@
         `;
         libraryTbody.appendChild(tr);
       });
- 
+
       document.querySelectorAll('[data-edit]').forEach(btn => {
         btn.onclick = () => { editingId = btn.dataset.edit; editDraft = null; renderSlideTables(); };
       });
@@ -638,11 +638,11 @@
       });
       const titleBox = document.querySelector('.edit-title');
       if (titleBox && !editDraft) { titleBox.focus(); titleBox.select(); }
- 
+
       document.querySelectorAll('[data-archive]').forEach(btn => {
         btn.onclick = () => updateDoc(doc(db, "slides", btn.dataset.archive), { active: false });
       });
- 
+
       document.querySelectorAll('[data-activate]').forEach(btn => {
         btn.onclick = () => {
           const nextOrder = activeSlidesCache.length;
@@ -652,7 +652,7 @@
           });
         };
       });
- 
+
       document.querySelectorAll('[data-delete]').forEach(btn => {
         btn.onclick = async () => {
           if (!confirm('Permanently delete this slide from the database and storage?')) return;
@@ -664,20 +664,20 @@
         };
       });
     }
- 
+
     function listenToScreens() {
       onSnapshot(collection(db, "screens"), (snapshot) => {
         const tbody = document.getElementById('screenTableBody');
         tbody.innerHTML = '';
         const now = Date.now();
- 
+
         snapshot.forEach((snapDoc) => {
           const screen = snapDoc.data();
           const lastSeenMs = screen.lastSeen ? screen.lastSeen.toMillis() : 0;
           const diffMinutes = Math.round((now - lastSeenMs) / 60000);
           const isOnline = lastSeenMs > 0 && diffMinutes < 10;
           const channelLabel = CHANNEL_LABELS[screen.channel] || 'Hallway TVs';
- 
+
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td><strong>${snapDoc.id}</strong></td>
@@ -695,7 +695,7 @@
         });
       });
     }
- 
+
     // Upload one or many slides (images or videos), added to the rotation in filename order
     document.getElementById('uploadBtn').addEventListener('click', async () => {
       // Natural sort so "Slide10" comes after "Slide9", not after "Slide1"
@@ -706,9 +706,9 @@
       const uploadChannel = document.getElementById('slideChannel').value;
       const uploadDays = readDays(document.getElementById('uploadDays'));
       const btn = document.getElementById('uploadBtn');
- 
+
       if (files.length === 0) return alert("Select at least one image or video first.");
- 
+
       // Check every file up front so a bad one doesn't stop a batch halfway through
       const blocked = files.filter(f => f.type.startsWith('video/') && f.type !== 'video/mp4' && f.type !== 'video/webm');
       if (blocked.length) {
@@ -718,37 +718,37 @@
       const bigVideos = files.filter(f => f.type.startsWith('video/') && f.size / (1024 * 1024) > MAX_VIDEO_MB);
       if (bigVideos.length && !confirm(`These videos are over ${MAX_VIDEO_MB} MB and may load slowly on the TVs:\n` +
           bigVideos.map(f => f.name).join('\n') + "\n\nUpload anyway?")) return;
- 
+
       btn.disabled = true;
- 
+
       // New slides go after whatever is already active on this channel
       let nextOrder = allSlidesCache.filter(
         s => (s.channel || 'hallway') === uploadChannel && s.active !== false
       ).length;
       const failed = [];
- 
+
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         btn.innerText = files.length > 1 ? `Uploading ${i + 1} of ${files.length}...` : "Uploading...";
- 
+
         const isVideo = file.type.startsWith('video/');
         const fileBaseName = file.name.replace(/\.[^.]+$/, '');
         const title = files.length === 1
           ? (titleInput || fileBaseName)
           : (titleInput ? `${titleInput} ${i + 1}` : fileBaseName);
- 
+
         try {
           const duration = isVideo ? await getVideoLength(file) : imageDuration;
           const storagePath = `slides/${Date.now()}_${i}_${file.name.replace(/\s+/g, '_')}`;
           const fileRef = ref(storage, storagePath);
- 
+
           // Cache header lets the TVs reuse their downloaded copy instead of re-pulling it every loop
           await uploadBytes(fileRef, file, {
             contentType: file.type,
             cacheControl: 'public, max-age=604800'
           });
           const imageUrl = await getDownloadURL(fileRef);
- 
+
           await addDoc(collection(db, "slides"), {
             title,
             duration,
@@ -766,16 +766,15 @@
           failed.push(`${file.name} (${err.message})`);
         }
       }
- 
+
       btn.disabled = false;
       btn.innerText = "Upload to Active";
       document.getElementById('slideTitle').value = '';
       document.getElementById('slideFile').value = '';
       document.querySelectorAll('#uploadDays input').forEach(c => c.checked = false);
- 
+
       if (failed.length) alert(`${files.length - failed.length} of ${files.length} uploaded. These failed:\n` + failed.join('\n'));
     });
   </script>
 </body>
 </html>
- 
