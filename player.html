@@ -12,17 +12,17 @@
       --col-muted: #7ba4db;  /* light blue: date, page count */
       --accent: #ffae00;     /* gold: title bar and announcement markers */
     }
-
+ 
     * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
     body, html { width: 100vw; height: 100vh; overflow: hidden; background: #000; }
-
+ 
     /* Full-screen layout (default): slides fill the whole TV */
     #stage { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-
+ 
     /* Split layout (?layout=split): slides on the left 1360 of 1920 px,
        announcements column on the right 560 px. Percentages so it scales to any TV resolution. */
     body.split #stage { width: 70.8333%; }
-
+ 
     .layer {
       position: absolute; inset: 0;
       width: 100%; height: 100%;
@@ -31,7 +31,7 @@
       transition: opacity 0.8s ease-in-out;
     }
     .layer.show { opacity: 1; }
-
+ 
     /* Fallback screen: shows when a channel has no active slides, so the TV never sits black.
        It sits underneath the slide layers, so slides simply fade in over it. */
     #fallback {
@@ -45,7 +45,7 @@
     #fallback .fb-name { font-size: 11vh; font-weight: 800; letter-spacing: 0.02em; line-height: 1.05; }
     #fallback .fb-bar { width: 18vh; height: 1.2vh; background: #ffae00; border-radius: 1vh; margin: 3.5vh 0; }
     #fallback .fb-sub { font-size: 4vh; color: #7ba4db; }
-
+ 
     #sidebar { display: none; }
     body.split #sidebar {
       display: flex; flex-direction: column;
@@ -92,7 +92,7 @@
       <div class="fb-sub">Welcome</div>
     </div>
   </div>
-
+ 
   <aside id="sidebar">
     <div id="clock">
       <div id="time"></div>
@@ -102,12 +102,12 @@
     <ul id="annList"></ul>
     <div id="pager"></div>
   </aside>
-
+ 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, serverTimestamp }
       from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
+ 
     const firebaseConfig = {
       apiKey: "AIzaSyAjkJ_PuIuFadQglmJO80_bKePxyPTJMyI",
       authDomain: "prep-signage-c24e9.firebaseapp.com",
@@ -117,22 +117,22 @@
       appId: "1:160932589745:web:1f62381bb0f4b5b2aab290",
       measurementId: "G-B0DXNPN0KV"
     };
-
+ 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-
+ 
     // ?screen=Name  ?channel=Name (default hallway)  ?layout=split (default full screen)
     const urlParams = new URLSearchParams(window.location.search);
     const screenId = urlParams.get('screen') || 'TV-Default';
     const layout = urlParams.get('layout') === 'split' ? 'split' : 'full';
     // Split TVs default to the Split Screens slides, so ?layout=split is all they need
     const channel = urlParams.get('channel') || (layout === 'split' ? 'split' : 'hallway');
-
+ 
     const FADE_MS = 800;
     const LOAD_TIMEOUT_MS = 20000;
     const ANN_PER_PAGE = 4;       // announcements shown at once
     const ANN_PAGE_SECONDS = 12;  // how long each page stays up
-
+ 
     const stage = document.getElementById('stage');
     const fallbackEl = document.getElementById('fallback');
     const FALLBACK_LABEL = 'Fallback screen (no active slides)';
@@ -146,7 +146,7 @@
     let timer = null;
     let running = false;
     let nowShowing = 'None';
-
+ 
     // ---------- Heartbeat ----------
     async function sendHeartbeat() {
       try {
@@ -162,30 +162,56 @@
     }
     sendHeartbeat();
     setInterval(sendHeartbeat, 5 * 60 * 1000);
-
+ 
     // ---------- Realtime playlist ----------
     const q = query(collection(db, "slides"), where("active", "==", true));
     onSnapshot(q, (snapshot) => {
       const slides = [];
       snapshot.forEach(d => slides.push({ id: d.id, ...d.data() }));
-
+ 
       const channelSlides = slides.filter(item => (item.channel || 'hallway') === channel);
       channelSlides.sort((a, b) => (a.order || 0) - (b.order || 0));
-
-      channelSlides.forEach(item => {
+ 
+      allChannelSlides = channelSlides;
+      applyDaySchedule();
+    }, (err) => {
+      console.warn("Snapshot error (network jitter); running on memory buffer:", err);
+    });
+ 
+    // ---------- Day-of-week scheduling ----------
+    // A slide with a "days" list (0 = Sun ... 6 = Sat) only plays on those days.
+    // No list = plays every day, so older slides behave exactly as before.
+    let allChannelSlides = [];
+    function schoolWeekday() {
+      // School time, not the TV's clock setting. Older TV browsers without time zone support use the TV's clock.
+      try {
+        const name = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/Chicago' });
+        const i = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(name);
+        if (i >= 0) return i;
+      } catch (e) { /* fall through */ }
+      return new Date().getDay();
+    }
+    const playsToday = (item, day) => !Array.isArray(item.days) || item.days.length === 0 || item.days.includes(day);
+ 
+    let scheduledDay = null;
+    function applyDaySchedule() {
+      scheduledDay = schoolWeekday();
+      const todays = allChannelSlides.filter(item => playsToday(item, scheduledDay));
+ 
+      todays.forEach(item => {
         if (item.type !== 'video') { const pre = new Image(); pre.src = item.imageUrl; }
       });
-
-      playlist = channelSlides;
+ 
+      playlist = todays;
       if (currentIndex >= playlist.length) currentIndex = 0;
       if (!running && playlist.length > 0) { running = true; showNext(); }
       // Last slide removed while one is still on screen: go to the fallback right away
       if (playlist.length === 0 && running) showNext();
       if (playlist.length === 0 && !current) showFallback();
-    }, (err) => {
-      console.warn("Snapshot error (network jitter); running on memory buffer:", err);
-    });
-
+    }
+    // Check once a minute; at midnight the rotation swaps itself, no reload needed
+    setInterval(() => { if (schoolWeekday() !== scheduledDay) applyDaySchedule(); }, 60000);
+ 
     // ---------- Building and loading a layer ----------
     function makeLayer(item) {
       const isVideo = item.type === 'video';
@@ -200,7 +226,7 @@
       el.src = item.imageUrl;
       return el;
     }
-
+ 
     function whenReady(el) {
       return new Promise((resolve, reject) => {
         const t = setTimeout(() => reject(new Error('load timeout')), LOAD_TIMEOUT_MS);
@@ -216,12 +242,12 @@
         }
       });
     }
-
+ 
     function removeLayer(el) {
       if (el.tagName === 'VIDEO') { el.pause(); el.removeAttribute('src'); el.load(); }
       el.remove();
     }
-
+ 
     function scheduleAdvance(el, item) {
       clearTimeout(timer);
       if (el.tagName === 'VIDEO') {
@@ -236,32 +262,32 @@
         timer = setTimeout(showNext, (item.duration || 10) * 1000);
       }
     }
-
+ 
     // ---------- Main slide loop ----------
     async function showNext() {
       clearTimeout(timer);
-
+ 
       if (playlist.length === 0) {
         if (current) { const old = current; old.classList.remove('show'); setTimeout(() => removeLayer(old), FADE_MS + 100); }
         current = null; running = false;
         showFallback();
         return;
       }
-
+ 
       if (currentIndex >= playlist.length) currentIndex = 0;
       const item = playlist[currentIndex];
       currentIndex = (currentIndex + 1) % playlist.length;
       const key = item.id + '|' + item.imageUrl;
-
+ 
       if (current && current.dataset.key === key) {
         if (current.tagName === 'VIDEO') { current.currentTime = 0; current.play().catch(() => {}); }
         scheduleAdvance(current, item);
         return;
       }
-
+ 
       const next = makeLayer(item);
       stage.appendChild(next);
-
+ 
       try {
         await whenReady(next);
         if (next.tagName === 'VIDEO') await next.play().catch(e => console.warn('Autoplay blocked:', e));
@@ -271,30 +297,30 @@
         timer = setTimeout(showNext, 1000);
         return;
       }
-
+ 
       next.classList.add('show');
       hideFallback(); // fades out underneath the incoming slide
       const old = current;
       current = next;
       nowShowing = item.title || 'Untitled';
       if (old) setTimeout(() => removeLayer(old), FADE_MS + 100);
-
+ 
       scheduleAdvance(next, item);
     }
-
+ 
     // ---------- Split layout: clock + announcements ----------
     // Only runs on TVs with ?layout=split. Full-screen TVs never load announcements.
     function todayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
+ 
     function startSidebar() {
       const timeEl = document.getElementById('time');
       const dateEl = document.getElementById('date');
       const listEl = document.getElementById('annList');
       const pagerEl = document.getElementById('pager');
-
+ 
       function tickClock() {
         const now = new Date();
         timeEl.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
@@ -302,10 +328,10 @@
       }
       tickClock();
       setInterval(tickClock, 10000);
-
+ 
       let announcements = [];
       let page = 0;
-
+ 
       // Live = has text and its end date is today or later. Shown oldest-first, same order as admin.
       function liveAnnouncements() {
         const today = todayStr();
@@ -313,14 +339,14 @@
           .filter(a => a.text && (!a.endDate || a.endDate >= today))
           .sort((a, b) => (a.createdAt?.toMillis?.() ?? Infinity) - (b.createdAt?.toMillis?.() ?? Infinity));
       }
-
+ 
       function makeItem(a) {
         const li = document.createElement('li');
         li.textContent = a.text; // textContent, never innerHTML, so typed text can't break the page
         return li;
       }
       const overflowing = () => listEl.scrollHeight > listEl.clientHeight + 1;
-
+ 
       // Split announcements into pages by what actually FITS on screen (max ANN_PER_PAGE each).
       // Short ones share a page; long ones get fewer per page instead of running off the bottom.
       // Measuring happens in one synchronous pass, so nothing flashes on screen.
@@ -341,7 +367,7 @@
         }
         return pages.length ? pages : [[]];
       }
-
+ 
       function drawPage(items, totalPages) {
         listEl.innerHTML = '';
         if (items.length === 0) {
@@ -363,7 +389,7 @@
         }
         pagerEl.textContent = totalPages > 1 ? `${page + 1} / ${totalPages}` : '';
       }
-
+ 
       function render(advance) {
         const show = () => {
           const pages = buildPages(liveAnnouncements());
@@ -372,18 +398,18 @@
           drawPage(pages[page], pages.length);
           return pages.length;
         };
-
+ 
         if (!advance) { show(); return; }
         // Only one page: refresh quietly, no fade/flicker
         if (buildPages(liveAnnouncements()).length === 1) { page = -1; show(); return; }
         listEl.style.opacity = '0';
         setTimeout(() => { show(); listEl.style.opacity = '1'; }, 600);
       }
-
+ 
       // Re-fit if the screen size changes (e.g. testing in a resized laptop window)
       let resizeTimer = null;
       window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => render(false), 300); });
-
+ 
       onSnapshot(collection(db, "announcements"), (snap) => {
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -393,16 +419,16 @@
         // If announcements can't load (rules, network), the slides keep running regardless
         console.warn("Announcements unavailable:", err);
       });
-
+ 
       render(false);
       setInterval(() => render(true), ANN_PAGE_SECONDS * 1000);
     }
-
+ 
     if (layout === 'split') {
       document.body.classList.add('split');
       startSidebar();
     }
-
+ 
     // Daily 3:00 AM clean refresh to clear browser RAM
     setInterval(() => {
       const now = new Date();
@@ -411,3 +437,4 @@
   </script>
 </body>
 </html>
+ 
